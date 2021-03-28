@@ -30,3 +30,7 @@ git- flow 방법을 알게 되어 저희 플젝에 도입하고자 합니다.
 
 - [팀 플젝을 위한 포크 방법](https://devlog-wjdrbs96.tistory.com/226)
 
+## branch naming
+`우리팀은 `
+`feature/skhuedin-6 과 같이`
+`기능이름/플젝이름-이슈번호로 브런치 이름을 작성합니다.` 
