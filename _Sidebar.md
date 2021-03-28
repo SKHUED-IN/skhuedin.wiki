@@ -6,4 +6,6 @@
 
 [GITIGNORE-생성 방법](https://github.com/SKHUED-IN/skhuedin/wiki/Gitignore.io-%EC%9E%91%EC%84%B1%EB%B2%95)
 
+[git-flow 정리 및 프로젝트 적용](https://github.com/SKHUED-IN/skhuedin/wiki/git-flow-%EC%A0%95%EB%A6%AC-%EB%B0%8F-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%A0%81%EC%9A%A9)
+
 ## 개발
