@@ -10,3 +10,5 @@
 
 ## 개발
 [Junit4 vs Junit5](https://github.com/SKHUED-IN/skhuedin/wiki/Junit4-vs-Junit5)
+
+[ResponseEntity 적용](https://github.com/SKHUED-IN/skhuedin/wiki/ResponseEntity)
