@@ -13,4 +13,4 @@
 
 [ResponseEntity 적용](https://github.com/SKHUED-IN/skhuedin/wiki/ResponseEntity)
 
-[[SpringMVC] 인터셉터(interceptor) 적용 - session]()
+[인터셉터(interceptor) 적용 - session](https://github.com/SKHUED-IN/skhuedin/wiki/%5BSpringMVC%5D-%EC%9D%B8%ED%84%B0%EC%85%89%ED%84%B0(interceptor)-%EC%A0%81%EC%9A%A9---session)
