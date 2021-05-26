@@ -8,6 +8,8 @@
 
 [git-flow 정리 및 프로젝트 적용](https://github.com/SKHUED-IN/skhuedin/wiki/git-flow-%EC%A0%95%EB%A6%AC-%EB%B0%8F-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%A0%81%EC%9A%A9)
 
+[git-commit 정리](https://flyingsquirrel.medium.com/git-rebase-%ED%95%98%EB%8A%94-%EB%B0%A9%EB%B2%95-ce6816fa859d)
+
 ## 프로젝트 구조
 [로그인 구상도](https://github.com/SKHUED-IN/skhuedin/wiki/%EB%A1%9C%EA%B7%B8%EC%9D%B8-%EA%B5%AC%EC%84%B1%EB%8F%84)
 
