@@ -11,7 +11,7 @@
 [git-commit 정리](https://flyingsquirrel.medium.com/git-rebase-%ED%95%98%EB%8A%94-%EB%B0%A9%EB%B2%95-ce6816fa859d)
 
 ## 프로젝트 구조
-[프로젝트 생성](https://github.com/SKHUED-IN/skhuedin/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%83%9D%EC%84%B1%EC%9D%84-%EC%95%8C%EC%95%84%EB%B3%B4%EC%9E%90)
+[프로젝트 생성](https://github.com/SKHUED-IN/skhuedin/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%83%9D%EC%84%B1%EC%9D%84-%EC%95%8C%EC%95%84%EB%B3%B4%EC%9E%90)  
 [로그인 구상도](https://github.com/SKHUED-IN/skhuedin/wiki/%EB%A1%9C%EA%B7%B8%EC%9D%B8-%EA%B5%AC%EC%84%B1%EB%8F%84)
 
 ## 개발
