@@ -16,7 +16,9 @@
 [로그인 구상도](https://github.com/SKHUED-IN/skhuedin/wiki/%EB%A1%9C%EA%B7%B8%EC%9D%B8-%EA%B5%AC%EC%84%B1%EB%8F%84)
 
 ## 개발
-[Junit4 vs Junit5](https://github.com/SKHUED-IN/skhuedin/wiki/Junit4-vs-Junit5)
+[Junit4 vs Junit5](https://github.com/SKHUED-IN/skhuedin/wiki/Junit4-vs-Junit5) 
+
+[엔티티 생성 시 공통 필드가 있다면?](https://github.com/SKHUED-IN/skhuedin/wiki/JPA-%EB%A5%BC-%EC%82%AC%EC%9A%A9%ED%95%B4%EC%84%9C-%EC%97%94%ED%8B%B0%ED%8B%B0-%EA%B4%80%EA%B3%84%EB%A5%BC-%EC%84%A4%EC%A0%95%ED%95%A0-%EB%95%8C-%EA%B3%B5%ED%86%B5-%ED%95%84%EB%93%9C%EA%B0%80-%EC%9E%88%EB%8B%A4%EB%A9%B4%3F)
 
 [ResponseEntity 적용](https://github.com/SKHUED-IN/skhuedin/wiki/ResponseEntity)
 
