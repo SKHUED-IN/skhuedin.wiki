@@ -20,7 +20,7 @@ Spring Security는 별다른 설정이 없으면 세션 기반 인증으로 동�
 
 **build.gradle**
 
-```
+```groovy
 plugins {
     id 'org.springframework.boot' version '2.5.3'
     id 'io.spring.dependency-management' version '1.0.11.RELEASE'
@@ -64,7 +64,7 @@ test {
 
 **application.yml**
 
-```
+```yml
 spring:
   profiles:
     active: local
@@ -83,7 +83,7 @@ logging:
 
 **application-db.yml**
 
-```
+```yml
 spring:
   h2:
     console:
@@ -111,7 +111,7 @@ DB에 대한 설정을 모아두었다. Spring boot 2.5.x 버전 이후 부터�
 
 **application-jwt.yml**
 
-```
+```yml
 jwt:
   header: Authorization
   secret: bWUtaHllb25pYy1teS1wbGktbWUtaHllb25pYy1teS1wbGktbWUtaHllb25pYy1teS1wbGktbWUtaHllb25pYy1teS1wbGk=
@@ -166,7 +166,7 @@ public class User {
 
 **Role.java**
 
-```
+```java
 public enum Role {
 
     ROLE_USER,
@@ -178,7 +178,7 @@ public enum Role {
 
 **UserRepository.java**
 
-```
+```java
 public interface UserRepository extends JpaRepository<User, Long> {
 
     Optional<User> findByEmail(String email);
@@ -191,7 +191,7 @@ User의 주요 로직이 담기는 UserService이다.
 
 **UserService.java**
 
-```
+```java
 @Slf4j
 @Service
 @Transactional(readOnly = true)
@@ -242,7 +242,7 @@ public class UserService {
 
 **UserApiController.java**
 
-```
+```java
 @RestController
 @RequestMapping("/api")
 @RequiredArgsConstructor
@@ -282,7 +282,7 @@ UserService를 주입받아 사용하는 UserController이다. 회원가입과 u
 
 **TokenProvider.java**
 
-```
+```java
 @Slf4j
 @Component
 public class TokenProvider implements InitializingBean {
@@ -370,7 +370,7 @@ public class TokenProvider implements InitializingBean {
 
 **JwtFilter.java**
 
-```
+```java
 @Slf4j
 @Component
 @RequiredArgsConstructor
@@ -420,7 +420,7 @@ public class JwtFilter implements Filter {
 
 **JwtsSecurityConfig.java**
 
-```
+```java
 // JwtFilter를 SecurityConfig에 적용할 때 사용할 JwtSecurityConfig@Component
 @RequiredArgsConstructor
 public class JwtSecurityConfig extends SecurityConfigurerAdapter<DefaultSecurityFilterChain, HttpSecurity> {
@@ -441,7 +441,7 @@ public class JwtSecurityConfig extends SecurityConfigurerAdapter<DefaultSecurity
 
 **JwtAuthenticationEntryPoint.java**
 
-```
+```java
 // 유효한 자격증명을 제공하지 않고 접근하려 할 때 401 Unauthorized 에러를 리턴@Slf4j
 @Component
 public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
@@ -461,7 +461,7 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
 
 **JwtAccessDeniedHandler.java**
 
-```
+```java
 // 필요한 권한이 존재하지 않는 경우 403 Forbidden 에러를 리턴@Component
 public class JwtAccessDeniedHandler implements AccessDeniedHandler {
 
@@ -484,7 +484,7 @@ public class JwtAccessDeniedHandler implements AccessDeniedHandler {
 
 **SecurityConfig.java**
 
-```
+```java
 @EnableWebSecurity// 웹 보안 활성화@EnableGlobalMethodSecurity(prePostEnabled = true)
 @RequiredArgsConstructor
 public class SecurityConfig extends WebSecurityConfigurerAdapter {
@@ -545,7 +545,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
 **SecurityUtil.java**
 
-```
+```java
 @Slf4j
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class SecurityUtil {
@@ -584,7 +584,7 @@ public class SecurityUtil {
 
 **AuthController.java**
 
-```
+```java
 @Slf4j
 @RestController
 @RequestMapping("/api")
@@ -611,7 +611,7 @@ public class AuthController {
 
 **AuthService.java**
 
-```
+```java
 @Service
 @Transactional(readOnly = true)
 @RequiredArgsConstructor
@@ -643,7 +643,7 @@ public class AuthService {
 
 **CustomUserDetailsService.java**
 
-```
+```java
 @Service
 @Transactional(readOnly = true)
 @RequiredArgsConstructor
