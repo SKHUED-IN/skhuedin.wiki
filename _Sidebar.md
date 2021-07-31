@@ -25,3 +25,5 @@
 [ResponseEntity 적용](https://github.com/SKHUED-IN/skhuedin/wiki/ResponseEntity)
 
 [인터셉터(interceptor) 적용 - session](https://github.com/SKHUED-IN/skhuedin/wiki/%EC%9D%B8%ED%84%B0%EC%85%89%ED%84%B0(interceptor)-%EC%A0%81%EC%9A%A9---session)
+
+[Spring Security 간단 정리](https://github.com/SKHUED-IN/skhuedin/wiki/Spring-Security-%EA%B0%84%EB%8B%A8-%EC%A0%95%EB%A6%AC)
