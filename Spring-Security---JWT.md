@@ -3,9 +3,7 @@
 Spring boot + Security + JWT를 활용하여 회원가입/로그인 로직 및 권한 체크 기능을 구현하였다. 추가적인 기능은 구현하지 않고 오로지 user 도메인을 활용하여 회원가입과 로그인, 토큰 발급을 진행한다.
 
 [
-[무료] Spring Boot JWT Tutorial - 인프런 | 강의
-Spring Boot, Spring Security, JWT를 이용한 튜토리얼을 통해 인증과 인가에 대한 기초 지식을 쉽고 빠르게 학습할 수 있습니다., [사진] 본 강의는 Spring Boot, Spring Security를 이용해서 JWT 인증과 인가를 쉽
-www.inflearn.com](https://www.inflearn.com/course/%EC%8A%A4%ED%94%84%EB%A7%81%EB%B6%80%ED%8A%B8-jwt/dashboard)
+[Spring Boot JWT Tutorial](https://www.inflearn.com/course/%EC%8A%A4%ED%94%84%EB%A7%81%EB%B6%80%ED%8A%B8-jwt/dashboard)
 
 전반적인 로직과 코드는 위 강의를 참고하였고, 필요에 따라 수정하여 재반영 하였다.
 
@@ -304,17 +302,17 @@ public class TokenProvider implements InitializingBean {
         this.tokenValidityInMilliseconds = tokenValidityInSeconds * 1000;
     }
 
-		// 빈이 생성이 되고 의존성 주입이 되고 난 후에 주입받은 secret 값을 Base64 Decode 해서 key 변수에 할당
-		@Override
+    // 빈이 생성이 되고 의존성 주입이 되고 난 후에 주입받은 secret 값을 Base64 Decode 해서 key 변수에 할당
+    @Override
     public void afterPropertiesSet() {
         byte[] keyBytes = Decoders.BASE64.decode(secret);
         this.key = Keys.hmacShaKeyFor(keyBytes);
     }
 
 		// Authentication 객체의 권한정보를 이용해서 토큰을 생성하는 createToken 메소드 추가	
-		public String createToken(Authentication authentication) {
-		// 권한들
-				String authorities = authentication.getAuthorities()
+    public String createToken(Authentication authentication) {
+        // 권한들
+	String authorities = authentication.getAuthorities()
                 .stream()
                 .map(GrantedAuthority::getAuthority)
                 .collect(Collectors.joining(","));
@@ -330,9 +328,9 @@ public class TokenProvider implements InitializingBean {
                 .compact();
     }
 
-		// token에 담겨있는 정보를 이용해 Authentication 객체를 리턴하는 메소드 생성
-		public Authentication getAuthentication(String token) {
-				// token을 활용하여 Claims 생성
+    // token에 담겨있는 정보를 이용해 Authentication 객체를 리턴하는 메소드 생성
+    public Authentication getAuthentication(String token) {
+	// token을 활용하여 Claims 생성
         Claims claims = Jwts.parserBuilder()
                 .setSigningKey(key)
                 .build()
@@ -343,17 +341,17 @@ public class TokenProvider implements InitializingBean {
                 .map(SimpleGrantedAuthority::new)
                 .collect(Collectors.toList());
 
-// claims과 authorities 정보를 활용해 User (org.springframework.security.core.userdetails.User) 객체 생성
+        // claims과 authorities 정보를 활용해 User (org.springframework.security.core.userdetails.User) 객체 생성
         User principal = new User(claims.getSubject(), "", authorities);
 
-// Authentication 객체를 리턴
-				return new UsernamePasswordAuthenticationToken(principal, "", authorities);
+        // Authentication 객체를 리턴
+	return new UsernamePasswordAuthenticationToken(principal, "", authorities);
     }
 
-// 토큰의 유효성 검증을 수행하는 validateToken 메소드 추가
-		public boolean validateToken(String token) {
+    // 토큰의 유효성 검증을 수행하는 validateToken 메소드 추가
+    public boolean validateToken(String token) {
         try {
-// 토큰을 파싱해보고 발생하는 exception들을 캐치, 문제가 생기면 false, 정상이면 true를 return
+            // 토큰을 파싱해보고 발생하는 exception들을 캐치, 문제가 생기면 false, 정상이면 true를 return
             Jwts.parserBuilder().setSigningKey(key).build().parseClaimsJws(token);
             return true;
         } catch (io.jsonwebtoken.security.SecurityException | MalformedJwtException e) {
@@ -389,20 +387,21 @@ public class JwtFilter implements Filter {
 
     private final TokenProvider tokenProvider;
 
-// 실제 필터링 로직은 doFilter 내부에 작성 jwt 토큰의 인증 정보를 SecurityContext에 저장하는 역할@Override
+    // 실제 필터링 로직은 doFilter 내부에 작성 jwt 토큰의 인증 정보를 SecurityContext에 저장하는 역할@Override
     public void doFilter(ServletRequest request,
                          ServletResponse response,
                          FilterChain chain) throws IOException, ServletException {
 
         HttpServletRequest httpServletRequest = (HttpServletRequest) request;
 
-// request에서 jwt 토큰 정보 추출
+        // request에서 jwt 토큰 정보 추출
         String jwt = resolveToken(httpServletRequest);
         String requestURI = httpServletRequest.getRequestURI();
 
-// token 유효성 검증에 통과하면
-				if (StringUtils.hasText(jwt) && tokenProvider.validateToken(jwt)) {
-            Authentication authentication = tokenProvider.getAuthentication(jwt);// 정상 토큰이면 SecurityContext 저장
+        // token 유효성 검증에 통과하면
+	if (StringUtils.hasText(jwt) && tokenProvider.validateToken(jwt)) {
+            Authentication authentication = tokenProvider.getAuthentication(jwt);
+            // 정상 토큰이면 SecurityContext 저장
             SecurityContextHolder.getContext().setAuthentication(authentication);
             log.debug("Security Context에 '{}' 인증 정보를 저장했습니다, uri: {}", authentication.getName(), requestURI);
         } else {
@@ -412,8 +411,8 @@ public class JwtFilter implements Filter {
         chain.doFilter(request, response);
     }
 
-// request header에서 토큰 정보를 꺼내오는 메소드
-		private String resolveToken(HttpServletRequest request) {
+    // request header에서 토큰 정보를 꺼내오는 메소드
+    private String resolveToken(HttpServletRequest request) {
         String bearerToken = request.getHeader(AUTHORIZATION_HEADER);
         if (StringUtils.hasText(bearerToken) && bearerToken.startsWith("Bearer ")) {
             return bearerToken.substring(7);
@@ -438,11 +437,11 @@ public class JwtSecurityConfig extends SecurityConfigurerAdapter<DefaultSecurity
 
     private final JwtFilter jwtFilter;
 
-// JwtFilter를 Security로직에 필터를 등록
+    // JwtFilter를 Security로직에 필터를 등록
     @Override
     public void configure(HttpSecurity http) {
-// Security 로직에 필터를 등록
-				http.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
+        // Security 로직에 필터를 등록
+        http.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
     }
 }
 ```
@@ -524,30 +523,33 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
     @Override
     protected void configure(HttpSecurity http) throws Exception {
         http
-// token을 사용하는 방식이기 때문에 csrf를 disable
-								.csrf().disable()
+                // token을 사용하는 방식이기 때문에 csrf를 disable
+                .csrf().disable()
 
-// Exception을 핸들링할 때 직접 만든 클래스를 추가
-								.exceptionHandling()
+                // Exception을 핸들링할 때 직접 만든 클래스를 추가
+	        .exceptionHandling()
                 .authenticationEntryPoint(jwtAuthenticationEntryPoint)
                 .accessDeniedHandler(jwtAccessDeniedHandler)
 
-// enable h2-console.and()
+                // enable h2-console
+                .and()
                 .headers()
                 .frameOptions()
                 .sameOrigin()
 
-// 세션을 사용하지 않기 때문에 STATELESS로 설정.and()
+                // 세션을 사용하지 않기 때문에 STATELESS로 설정.and()
                 .sessionManagement()
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
 
                 .and()
-                .authorizeRequests()// HttpServletRequest를 사용하는 요청들에 대한 접근제한을 설정
-								.antMatchers("/api/authenticate").permitAll()
+                .authorizeRequests() // HttpServletRequest를 사용하는 요청들에 대한 접근제한을 설정
+		.antMatchers("/api/authenticate").permitAll()
                 .antMatchers("/api/signup").permitAll()
 
-                .anyRequest().authenticated()// 나머지는 인증 필요// JwtSecurityConfig 클래스 적용
-								.and()
+                .anyRequest().authenticated()// 나머지는 인증 필요
+
+                // JwtSecurityConfig 클래스 적용
+                .and()
                 .apply(jwtSecurityConfig);
     }
 }
@@ -567,7 +569,8 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 public class SecurityUtil {
 
     public static Optional<String> getCurrentEmail() {
-// Security Context에 Authentication 객체가 저장되는 시점은// JwtFilter의 doFilter메소드에서 Request가 들어올 때 SecurityContext에 Authentication 객체를 저장해서 사용
+        // Security Context에 Authentication 객체가 저장되는 시점은
+        // JwtFilter의 doFilter메소드에서 Request가 들어올 때 SecurityContext에 Authentication 객체를 저장해서 사용
         final Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
         if (authentication == null) {
@@ -614,12 +617,12 @@ public class AuthController {
 
         TokenResponseDto tokenResponseDto = authService.login(loginDto);
 
-// 1. Response Header에 token 값을 넣어준다.
+        // 1. Response Header에 token 값을 넣어준다.
         HttpHeaders httpHeaders = new HttpHeaders();
         httpHeaders.add(JwtFilter.AUTHORIZATION_HEADER, "Bearer " + tokenResponseDto.getToken());
 
-// 2. Response Body에 token 값을 넣어준다.
-				return new ResponseEntity<>(tokenResponseDto, httpHeaders, HttpStatus.OK);
+        // 2. Response Body에 token 값을 넣어준다.
+	return new ResponseEntity<>(tokenResponseDto, httpHeaders, HttpStatus.OK);
     }
 }
 ```
@@ -639,14 +642,15 @@ public class AuthService {
 
     public TokenResponseDto login(UserLoginDto loginDto) {
 
-// username, password를 파라미터로 받고 이를 이용해 UsernamePasswordAuthenticationToken을 생성
+        // username, password를 파라미터로 받고 이를 이용해 UsernamePasswordAuthenticationToken을 생성
         UsernamePasswordAuthenticationToken authenticationToken =
                 new UsernamePasswordAuthenticationToken(loginDto.getEmail(), loginDto.getPassword());
 
-// authenticationToken을 이용해서 Authenticaiton 객체를 생성하려고 authenticate 메소드가 실행될 때// CustomUserDetailsService에서 override한 loadUserByUsername 메소드가 실행된다.
+        // authenticationToken을 이용해서 Authenticaiton 객체를 생성하려고 authenticate 메소드가 실행될 때
+        // CustomUserDetailsService에서 override한 loadUserByUsername 메소드가 실행된다.
         Authentication authentication = authenticationManagerBuilder.getObject().authenticate(authenticationToken);
 
-// authentication 을 기준으로 jwt token 생성
+        // authentication 을 기준으로 jwt token 생성
         String jwt = tokenProvider.createToken(authentication);
 
         return new TokenResponseDto(jwt);
@@ -668,15 +672,15 @@ public class CustomUserDetailsService implements UserDetailsService {
 
     private final UserRepository userRepository;
 
-// DB에서 유저정보를 가져온다.@Override
+    // DB에서 유저정보를 가져온다.@Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         return userRepository.findByEmail(username)
                 .map(user -> createUserDetails(user))
                 .orElseThrow(() -> new UsernameNotFoundException(username + " 존재하지 않는 username 입니다."));
     }
 
-// DB에서 조회한 user 정보를 기반으로 UserDetails의 구현체인// User (org.springframework.security.core.userdetails.User) 를 생성하여 return 한다.
-		private UserDetails createUserDetails(User user) {
+    // DB에서 조회한 user 정보를 기반으로 UserDetails의 구현체인// User (org.springframework.security.core.userdetails.User) 를 생성하여 return 한다.
+    private UserDetails createUserDetails(User user) {
         GrantedAuthority grantedAuthority = new SimpleGrantedAuthority(user.getRole().toString());
 
         return new org.springframework.security.core.userdetails.User(
