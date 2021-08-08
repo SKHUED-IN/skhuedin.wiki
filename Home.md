@@ -21,4 +21,4 @@ git 을 사용해서 둘 이상 작업을 할 경우, 방법에 대해서 공부
 
 ## 깨달음 광장
 
-- [협업의 형제들 GIT 사용법](https://github.com/SKHUED-IN/SKHUED-IN/wiki/GIT-%EC%82%AC%EC%9A%A9-%EB%B0%A9%EB%B2%95)
+- [협업의 형제들 GIT 사용법](https://github.com/SKHUED-IN/skhuedin/wiki/GIT-%EC%82%AC%EC%9A%A9-%EB%B0%A9%EB%B2%95)
