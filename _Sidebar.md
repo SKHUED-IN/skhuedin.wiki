@@ -33,3 +33,5 @@
 [코드를 올바르게 드러내는 방법 - 테스트 코드 작성 방법](https://github.com/SKHUED-IN/skhuedin/wiki/%EC%BD%94%EB%93%9C%EB%A5%BC-%EC%98%AC%EB%B0%94%EB%A5%B4%EA%B2%8C-%EB%93%9C%EB%9F%AC%EB%82%B4%EB%8A%94-%EB%B0%A9%EB%B2%95---%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%BD%94%EB%93%9C-%EC%9E%91%EC%84%B1%EB%B0%A9%EB%B2%95)
 
 ## 트러블슈팅
+
+[MockMvc print() 한글 깨짐](https://github.com/SKHUED-IN/skhuedin/wiki/MockMvc-print()-%ED%95%9C%EA%B8%80-%EA%B9%A8%EC%A7%90)
