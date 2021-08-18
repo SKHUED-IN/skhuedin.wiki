@@ -35,3 +35,5 @@
 ## 트러블슈팅
 
 [MockMvc print() 한글 깨짐](https://github.com/SKHUED-IN/skhuedin/wiki/MockMvc-print()-%ED%95%9C%EA%B8%80-%EA%B9%A8%EC%A7%90)
+
+[DB에 유일한 값 저장하고 예외 처리하기](https://github.com/SKHUED-IN/skhuedin/wiki/DB%EC%97%90-%EC%9C%A0%EC%9D%BC%ED%95%9C-%EA%B0%92%EC%9D%84-%EC%A0%80%EC%9E%A5%ED%95%98%EA%B3%A0-%EC%98%88%EC%99%B8-%EC%B2%98%EB%A6%AC%ED%95%98%EA%B8%B0)
